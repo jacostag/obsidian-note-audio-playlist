@@ -24,6 +24,10 @@ npm test        # Run unit tests
 
 Copy `main.js`, `manifest.json`, and `styles.css` into `<your-vault>/.obsidian/plugins/note-audio-playlist/` and enable **Note Audio Playlist** in **Settings -> Community plugins**.
 
+## Credits
+
+This plugin was developed using **Google Antigravity Gemini 4 Neon**.
+
 ## License
 
 MIT
