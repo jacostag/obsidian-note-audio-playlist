@@ -1,6 +1,6 @@
 {
   "name": "note-audio-playlist",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Obsidian plugin that builds an inline audio playlist from links in a note with per-track continuous looping.",
   "main": "main.js",

@@ -446,3 +446,38 @@
 .nap-status-bar .nap-hidden {
   display: none;
 }
+
+/* Mobile & Android safe-area and touch-friendly adjustments */
+.is-mobile .nap-inline-player {
+  margin-top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 8px);
+  margin-left: 10px;
+  margin-right: 10px;
+  padding: 8px 10px;
+}
+
+.is-android .nap-inline-player {
+  margin-top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px), 32px) + 8px);
+}
+
+.is-mobile .nap-sidebar {
+  padding-top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 12px);
+  padding-bottom: calc(max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 12px);
+}
+
+.is-android .nap-sidebar {
+  padding-top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px), 32px) + 12px);
+}
+
+.is-mobile .nap-icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.is-mobile .nap-collapse-btn {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.is-mobile .nap-track-row {
+  padding: 8px 6px;
+}

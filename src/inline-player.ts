@@ -1,4 +1,4 @@
-import { MarkdownView, setIcon, TFile, WorkspaceLeaf } from "obsidian";
+import { MarkdownView, Platform, setIcon, TFile, WorkspaceLeaf } from "obsidian";
 import { AudioEngine } from "./audio-engine";
 import { formatTime } from "./format";
 import { extractNotePlaylist } from "./playlist-extractor";
@@ -474,7 +474,8 @@ export class InlinePlayerManager {
 
     let player = this.players.get(leaf);
     if (!player) {
-      player = new InlinePlayerView(view, this.engine, this.getExpandByDefault());
+      const expandByDefault = !Platform.isPhone && this.getExpandByDefault();
+      player = new InlinePlayerView(view, this.engine, expandByDefault);
       this.players.set(leaf, player);
     }
 

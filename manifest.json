@@ -1,7 +1,7 @@
 {
   "id": "note-audio-playlist",
   "name": "Note Audio Playlist",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.7.2",
   "description": "Collects audio files linked in a note into an inline playlist player with per-track continuous loop.",
   "author": "jacostag",
