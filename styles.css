@@ -1,0 +1,440 @@
+.nap-inline-player {
+  flex-shrink: 0;
+  margin: 8px 16px 6px;
+  padding: 8px 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--font-ui-small);
+  box-shadow: var(--shadow-s);
+}
+
+.nap-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nap-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nap-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nap-icon-btn:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.nap-play-btn {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.nap-play-btn:hover {
+  background-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+.nap-icon-btn.is-active,
+.nap-loop-btn.is-looped {
+  color: var(--interactive-accent);
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.16);
+}
+
+.nap-center {
+  flex: 1 1 200px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nap-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nap-music-icon {
+  display: inline-flex;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.nap-music-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nap-track-title {
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nap-loop-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.2);
+  color: var(--interactive-accent);
+  flex-shrink: 0;
+}
+
+.nap-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nap-seek-slider {
+  flex: 1;
+  min-width: 80px;
+  height: 4px;
+  cursor: pointer;
+}
+
+.nap-time-label {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nap-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nap-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nap-volume-slider {
+  width: 64px;
+  height: 4px;
+  cursor: pointer;
+}
+
+.nap-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nap-collapse-btn:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+.nap-chevron-icon {
+  display: inline-flex;
+}
+
+.nap-chevron-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nap-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--background-modifier-border);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.nap-track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: var(--radius-s);
+  transition: background-color 120ms ease;
+}
+
+.nap-track-row:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.nap-track-row.is-active {
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+}
+
+.nap-track-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.nap-track-index {
+  width: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nap-track-row.is-active .nap-track-index {
+  color: var(--interactive-accent);
+}
+
+.nap-track-index svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nap-track-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-normal);
+}
+
+.nap-track-row.is-active .nap-track-name {
+  font-weight: 600;
+  color: var(--interactive-accent);
+}
+
+.nap-track-ext {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  color: var(--text-faint);
+  border: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.nap-status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  font-size: var(--font-ui-smaller);
+}
+
+.nap-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.nap-status-btn:hover {
+  color: var(--text-normal);
+}
+
+.nap-status-btn svg,
+.nap-status-loop svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nap-status-label {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nap-status-loop {
+  display: inline-flex;
+  align-items: center;
+  color: var(--interactive-accent);
+}
+
+/* Sidebar View */
+.nap-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  height: 100%;
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+}
+
+.nap-sidebar-now-playing {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.nap-sidebar-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nap-sidebar-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nap-sidebar-np-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nap-sidebar-np-title {
+  font-weight: 600;
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nap-sidebar-np-note {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-accent);
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: none;
+  text-align: left;
+}
+
+.nap-sidebar-np-note:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+
+.nap-sidebar-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nap-sidebar-playlist {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nap-sidebar-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nap-note-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.nap-play-note-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nap-play-note-btn:hover {
+  background-color: var(--interactive-accent-hover);
+}
+
+.nap-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nap-btn-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nap-sidebar-track-list {
+  flex: 1;
+  max-height: none;
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 8px;
+}
+
+.nap-sidebar-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px 4px;
+}
