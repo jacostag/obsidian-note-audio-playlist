@@ -109,7 +109,7 @@ export class InlinePlayerView {
 
     if (this.loopBadgeEl) {
       const showLoopBadge = Boolean(activeTrack && state.currentTrackLooped);
-      this.loopBadgeEl.style.display = showLoopBadge ? "inline-flex" : "none";
+      this.loopBadgeEl.classList.toggle("nap-hidden", !showLoopBadge);
     }
 
     if (this.seekSliderEl && !this.isSeeking) {
@@ -167,8 +167,7 @@ export class InlinePlayerView {
     this.unmount();
 
     const contentEl = this.view.contentEl;
-    const container = document.createElement("div");
-    container.className = "nap-inline-player";
+    const container = createDiv({ cls: "nap-inline-player" });
 
     if (contentEl.firstChild) {
       contentEl.insertBefore(container, contentEl.firstChild);
@@ -230,10 +229,9 @@ export class InlinePlayerView {
     this.titleEl = titleRowEl.createSpan({ cls: "nap-track-title" });
 
     this.loopBadgeEl = titleRowEl.createSpan({
-      cls: "nap-loop-badge",
+      cls: "nap-loop-badge nap-hidden",
       text: "Looping",
     });
-    this.loopBadgeEl.style.display = "none";
 
     const progressRowEl = centerEl.createDiv({ cls: "nap-progress-row" });
 
@@ -326,13 +324,13 @@ export class InlinePlayerView {
       this.isExpanded = !this.isExpanded;
       this.updateCollapseButton();
       if (this.trackListEl) {
-        this.trackListEl.style.display = this.isExpanded ? "flex" : "none";
+        this.trackListEl.classList.toggle("nap-hidden", !this.isExpanded);
       }
     });
 
     // Collapsible track list
     this.trackListEl = container.createDiv({ cls: "nap-track-list" });
-    this.trackListEl.style.display = this.isExpanded ? "flex" : "none";
+    this.trackListEl.classList.toggle("nap-hidden", !this.isExpanded);
     this.trackRowEls = [];
 
     this.tracks.forEach((track, idx) => {

@@ -139,10 +139,9 @@ export class AudioPlaylistSidebarView extends ItemView {
     npHeader.createSpan({ cls: "nap-sidebar-section-label", text: "Now Playing" });
 
     this.npLoopBadgeEl = npHeader.createSpan({
-      cls: "nap-loop-badge",
+      cls: "nap-loop-badge nap-hidden",
       text: "Looping",
     });
-    this.npLoopBadgeEl.style.display = "none";
 
     const npInfo = npCard.createDiv({ cls: "nap-sidebar-np-info" });
     this.npTitleEl = npInfo.createSpan({
@@ -151,10 +150,9 @@ export class AudioPlaylistSidebarView extends ItemView {
     });
 
     this.npNoteLinkEl = npInfo.createEl("button", {
-      cls: "nap-sidebar-np-note",
+      cls: "nap-sidebar-np-note nap-hidden",
       attr: { type: "button", title: "Open playing note" },
     });
-    this.npNoteLinkEl.style.display = "none";
     this.npNoteLinkEl.addEventListener("click", () => {
       const sourcePath = this.plugin.engine.getState().sourceNotePath;
       if (sourcePath) {
@@ -353,10 +351,9 @@ export class AudioPlaylistSidebarView extends ItemView {
     });
 
     this.playNoteBtnEl = playlistSection.createEl("button", {
-      cls: "nap-play-note-btn",
+      cls: "nap-play-note-btn nap-hidden",
       attr: { type: "button" },
     });
-    this.playNoteBtnEl.style.display = "none";
     this.playNoteBtnEl.addEventListener("click", () => {
       const selected = this.getSelectedNote();
       if (selected && selected.tracks.length > 0) {
@@ -365,10 +362,9 @@ export class AudioPlaylistSidebarView extends ItemView {
     });
 
     this.emptyStateEl = playlistSection.createDiv({
-      cls: "nap-sidebar-empty",
+      cls: "nap-sidebar-empty nap-hidden",
       text: "No notes with linked audio files found in this vault.",
     });
-    this.emptyStateEl.style.display = "none";
 
     this.trackListEl = playlistSection.createDiv({
       cls: "nap-track-list nap-sidebar-track-list",
@@ -438,13 +434,13 @@ export class AudioPlaylistSidebarView extends ItemView {
 
     const selected = this.getSelectedNote();
     if (!selected || selected.tracks.length === 0) {
-      this.emptyStateEl.style.display = "block";
-      this.trackListEl.style.display = "none";
+      this.emptyStateEl.classList.remove("nap-hidden");
+      this.trackListEl.classList.add("nap-hidden");
       return;
     }
 
-    this.emptyStateEl.style.display = "none";
-    this.trackListEl.style.display = "flex";
+    this.emptyStateEl.classList.add("nap-hidden");
+    this.trackListEl.classList.remove("nap-hidden");
 
     selected.tracks.forEach((track, idx) => {
       const rowEl = this.trackListEl!.createDiv({ cls: "nap-track-row" });
@@ -517,15 +513,17 @@ export class AudioPlaylistSidebarView extends ItemView {
       if (state.sourceNotePath) {
         const noteName = state.sourceNotePath.replace(/\.md$/i, "").split("/").pop() ?? state.sourceNotePath;
         this.npNoteLinkEl.textContent = `From: ${noteName}`;
-        this.npNoteLinkEl.style.display = "inline-block";
+        this.npNoteLinkEl.classList.remove("nap-hidden");
       } else {
-        this.npNoteLinkEl.style.display = "none";
+        this.npNoteLinkEl.classList.add("nap-hidden");
       }
     }
 
     if (this.npLoopBadgeEl) {
-      this.npLoopBadgeEl.style.display =
-        activeTrack && state.currentTrackLooped ? "inline-flex" : "none";
+      this.npLoopBadgeEl.classList.toggle(
+        "nap-hidden",
+        !(activeTrack && state.currentTrackLooped)
+      );
     }
 
     if (this.npPlayBtnEl) {
@@ -584,9 +582,9 @@ export class AudioPlaylistSidebarView extends ItemView {
           ? `Switch & play "${selected.basename}"`
           : `Play "${selected.basename}"`;
         this.playNoteBtnEl.createSpan({ text: label });
-        this.playNoteBtnEl.style.display = "inline-flex";
+        this.playNoteBtnEl.classList.remove("nap-hidden");
       } else {
-        this.playNoteBtnEl.style.display = "none";
+        this.playNoteBtnEl.classList.add("nap-hidden");
       }
     }
 

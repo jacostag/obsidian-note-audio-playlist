@@ -1,4 +1,4 @@
-import type { App, CachedMetadata, TFile } from "obsidian";
+import type { App, CachedMetadata, TAbstractFile, TFile } from "obsidian";
 import type { AudioNoteSummary, PlaylistTrack } from "./types";
 
 export const AUDIO_EXTENSIONS = new Set<string>([
@@ -163,10 +163,32 @@ export function extractNotePlaylist(app: App, file: TFile): PlaylistTrack[] {
   });
 }
 
+function isTFile(file: TAbstractFile | null): file is TFile {
+  return file !== null && "extension" in file && "basename" in file;
+}
+
 export function findVaultAudioNotes(app: App): AudioNoteSummary[] {
   const results: AudioNoteSummary[] = [];
+  const resolvedLinks = app.metadataCache.resolvedLinks;
 
-  for (const file of app.vault.getMarkdownFiles()) {
+  for (const [sourcePath, targets] of Object.entries(resolvedLinks)) {
+    const hasAudioLink = Object.keys(targets).some((targetPath) => {
+      const dotIdx = targetPath.lastIndexOf(".");
+      if (dotIdx < 0) {
+        return false;
+      }
+      return isAudioExtension(targetPath.slice(dotIdx + 1));
+    });
+
+    if (!hasAudioLink) {
+      continue;
+    }
+
+    const file = app.vault.getAbstractFileByPath(sourcePath);
+    if (!isTFile(file)) {
+      continue;
+    }
+
     const tracks = extractNotePlaylist(app, file);
     if (tracks.length > 0) {
       results.push({

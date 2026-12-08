@@ -13,7 +13,7 @@ export class StatusBarPlayer {
   constructor(statusBarEl: HTMLElement, engine: AudioEngine) {
     this.containerEl = statusBarEl;
     this.containerEl.addClass("nap-status-bar");
-    this.containerEl.style.display = "none";
+    this.containerEl.addClass("nap-hidden");
 
     this.playBtnEl = this.containerEl.createEl("button", {
       cls: "nap-status-btn",
@@ -55,16 +55,14 @@ export class StatusBarPlayer {
       state.currentIndex >= 0 ? state.tracks[state.currentIndex] ?? null : null;
 
     if (!activeTrack) {
-      this.containerEl.style.display = "none";
+      this.containerEl.addClass("nap-hidden");
       return;
     }
 
-    this.containerEl.style.display = "inline-flex";
+    this.containerEl.removeClass("nap-hidden");
     setIcon(this.playBtnEl, state.isPlaying ? "pause" : "play");
     this.labelEl.textContent = activeTrack.displayName;
-    this.loopIconEl.style.display = state.currentTrackLooped
-      ? "inline-flex"
-      : "none";
+    this.loopIconEl.classList.toggle("nap-hidden", !state.currentTrackLooped);
   }
 
   dispose(): void {

@@ -83,7 +83,7 @@ export class AudioEngine {
 
   constructor(host: AudioEngineHost, audioElement?: AudioElementLike) {
     this.host = host;
-    this.audio = audioElement ?? (new Audio() as unknown as AudioElementLike);
+    this.audio = audioElement ?? new Audio();
     this.audio.volume = this.clampVolume(host.getVolume());
 
     this.audio.addEventListener("timeupdate", this.onTimeUpdate);
@@ -377,13 +377,10 @@ export class AudioEngine {
 
     if (this.host.isTrackLooped(this.sourceNotePath, currentTrack.filePath)) {
       this.audio.currentTime = 0;
-      const playPromise = this.audio.play();
-      if (playPromise && typeof (playPromise as Promise<void>).catch === "function") {
-        (playPromise as Promise<void>).catch(() => {
-          this.isPlaying = false;
-          this.emit();
-        });
-      }
+      void Promise.resolve(this.audio.play()).catch(() => {
+        this.isPlaying = false;
+        this.emit();
+      });
       this.isPlaying = true;
       this.emit();
       return;

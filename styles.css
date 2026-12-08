@@ -438,3 +438,11 @@
   font-style: italic;
   padding: 8px 4px;
 }
+
+.nap-hidden,
+.nap-inline-player .nap-hidden,
+.nap-sidebar .nap-hidden,
+.nap-status-bar.nap-hidden,
+.nap-status-bar .nap-hidden {
+  display: none;
+}
